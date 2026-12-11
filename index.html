@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DH HackBar — iOS Web</title>
+<style>
+:root{--bg:#0b0e16;--panel:#141a27;--panel2:#1b2333;--line:#293449;--text:#edf2ff;--muted:#94a2bb;--a:#8b7cff;--cyan:#4ed8d0;--red:#ff7188}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#202044 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;position:sticky;top:0;background:#0b0e16eF;backdrop-filter:blur(18px);z-index:3;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--a),#39c9c2);display:grid;place-items:center;font-weight:900;color:#090d18;box-shadow:0 8px 24px #7065ff44}.brand h1{font-size:18px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+main{max-width:850px;margin:auto;padding:18px 14px 110px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 14px;font-weight:650}.tabs button.active{background:#29264c;border-color:#7167d9;color:white}
+.card{background:linear-gradient(145deg,#171e2d,#111723);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 12px 32px #0002}.card h2{font-size:16px;margin:0 0 6px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+label{display:block;color:#b7c3d8;font-size:12px;font-weight:650;margin:12px 0 7px}input,textarea,select{width:100%;border:1px solid var(--line);background:#0d1320;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:110px;resize:vertical}input:focus,textarea:focus{border-color:var(--a)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#8b7cff,#5b9de8);color:white;padding:12px 14px;font-weight:750;margin-top:10px;cursor:pointer}.btn.secondary{background:#222c40;border:1px solid var(--line);color:#dce5f7}.btn.small{padding:9px 12px;margin:0}.output{white-space:pre-wrap;word-break:break-word;background:#0a101b;border:1px solid var(--line);border-radius:11px;padding:12px;color:#b9f4e8;min-height:44px;font:13px ui-monospace,monospace;margin-top:10px}.pill{display:inline-block;border:1px solid #3b4560;color:#b9c8e4;padding:4px 8px;border-radius:99px;font-size:11px;margin:4px 4px 0 0}.notice{border-left:3px solid #e6b65c;padding:10px 12px;background:#2b2519;color:#e8d6aa;border-radius:8px;font-size:12px;line-height:1.5}.panel{display:none}.panel.active{display:block}.history{display:flex;flex-direction:column;gap:8px}.history button{text-align:left;background:#0d1320;color:#dce5f7;border:1px solid var(--line);border-radius:10px;padding:10px}.foot{color:#71809a;text-align:center;font-size:11px;margin:22px 0}
+@media(min-width:700px){main{padding-top:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">DH</div><div><h1>DH HackBar <span style="color:var(--cyan)">iOS</span></h1><p>Web edition · dibuat untuk Safari iPhone</p></div></div></header>
+<main>
+<div class="tabs" role="tablist">
+<button class="active" data-tab="browser">Browser</button><button data-tab="hackbar">HackBar</button><button data-tab="query">Custom Query</button><button data-tab="debug">Debug</button><button data-tab="about">About</button>
+</div>
+<section id="browser" class="panel active">
+<div class="card"><h2>Web Browser</h2><p class="hint">Masukkan alamat situs atau kata pencarian. Situs dibuka di tab Safari baru agar kompatibel dengan iOS.</p>
+<div class="row"><input id="address" type="text" placeholder="https://contoh.com" autocapitalize="none"><button class="btn small" id="go">Buka</button></div>
+<div class="row"><button class="btn secondary" id="search">Cari di Google</button><button class="btn secondary" id="save">Simpan alamat</button></div>
+<div class="notice" style="margin-top:12px">Catatan: halaman web ini bukan browser penuh seperti WebView Android. Beberapa situs tidak mengizinkan tampil di dalam iframe; tombol Buka akan mengarahkannya ke Safari.</div></div>
+<div class="card"><h2>Riwayat alamat</h2><p class="hint">Riwayat disimpan lokal di browser perangkat ini.</p><div id="history" class="history"><span class="hint">Belum ada riwayat.</span></div></div>
+</section>
+<section id="hackbar" class="panel">
+<div class="card"><h2>URL / Parameter Builder</h2><p class="hint">Membantu menyusun dan memahami URL untuk situs yang lu miliki atau punya izin untuk kelola.</p>
+<label>URL dasar</label><input id="baseurl" placeholder="https://website-milikmu.com/page">
+<label>Nama parameter</label><input id="param" placeholder="contoh: page">
+<label>Nilai parameter</label><input id="value" placeholder="contoh: profile">
+<button class="btn" id="build">Buat URL</button><div class="output" id="built">Hasil URL akan tampil di sini.</div><button class="btn secondary" id="copybuilt">Salin hasil</button></div>
+<div class="grid"><div class="card"><h2>URL Encoder</h2><label>Teks / URL</label><textarea id="encin" placeholder="Masukkan teks..."></textarea><button class="btn" id="encode">Encode</button><div class="output" id="encout"></div></div>
+<div class="card"><h2>URL Decoder</h2><label>Teks encoded</label><textarea id="decin" placeholder="Masukkan teks encoded..."></textarea><button class="btn" id="decode">Decode</button><div class="output" id="decout"></div></div></div>
+</section>
+<section id="query" class="panel">
+<div class="card"><h2>Custom Query</h2><p class="hint">Tambahkan, ubah, dan hapus parameter query pada URL milik sendiri.</p><label>URL</label><input id="qurl" placeholder="https://website-milikmu.com/path?mode=basic"><div id="qrows"></div><div class="row"><button class="btn secondary" id="addrow">+ Parameter</button><button class="btn" id="applyq">Terapkan</button></div><div class="output" id="qout"></div><button class="btn secondary" id="copyq">Salin URL</button></div>
+</section>
+<section id="debug" class="panel">
+<div class="card"><h2>Debug & Inspector</h2><p class="hint">Pemeriksaan format URL secara lokal di perangkat. Tidak mengirim permintaan ke server.</p><label>URL untuk diperiksa</label><input id="inspecturl" placeholder="https://contoh.com/path?a=1"><button class="btn" id="inspect">Periksa URL</button><div class="output" id="inspectout">Hasil pemeriksaan akan tampil di sini.</div></div>
+<div class="card"><h2>HTTP Header Notes</h2><p class="hint">Catatan header untuk dokumentasi/debug aplikasi milik sendiri. Safari membatasi pengiriman header kustom dari halaman web dan akses lintas domain.</p><label>Nama header</label><input id="hname" placeholder="Accept"><label>Nilai</label><input id="hvalue" placeholder="application/json"><button class="btn" id="addheader">Tambahkan catatan</button><div class="output" id="headersout">Belum ada catatan header.</div></div>
+</section>
+<section id="about" class="panel"><div class="card"><h2>Tentang DH HackBar iOS</h2><p class="hint">Versi web adaptasi untuk Safari berdasarkan kategori fitur yang terlihat pada APK DH HackBar 1.1: Browser, HackBar, Custom Query, dan Debug.</p><span class="pill">Safari iPhone</span><span class="pill">Responsive</span><span class="pill">Local tools</span><div class="notice" style="margin-top:14px">Fitur pemindaian admin / pencarian panel otomatis dari APK tidak disertakan. Versi ini difokuskan pada utilitas browser dan debugging yang aman untuk situs milik sendiri atau yang telah memberi izin.</div></div></section>
+<p class="foot">DH HackBar iOS Web · Prototype 1.0 · Tidak berafiliasi dengan pembuat APK asli.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+function normalizeURL(v){let s=v.trim();if(!s)return null;if(!/^https?:\/\//i.test(s))s='https://'+s;try{return new URL(s)}catch{return null}}
+function openAddress(search=false){let v=$('address').value.trim();if(!v)return;let u=search?'https://www.google.com/search?q='+encodeURIComponent(v):normalizeURL(v)?.href;if(!u){alert('Alamat URL tidak valid.');return}saveHistory(u);window.open(u,'_blank','noopener,noreferrer')}
+$('go').onclick=()=>openAddress(false);$('search').onclick=()=>openAddress(true);
+let hist=[];try{hist=JSON.parse(localStorage.getItem('dh_history')||'[]')}catch{}
+function saveHistory(u){hist=[u,...hist.filter(x=>x!==u)].slice(0,10);localStorage.setItem('dh_history',JSON.stringify(hist));renderHistory()}
+$('save').onclick=()=>{let u=normalizeURL($('address').value);if(!u)return alert('URL tidak valid');saveHistory(u.href)}
+function renderHistory(){$('history').innerHTML='';if(!hist.length){$('history').textContent='Belum ada riwayat.';return}hist.forEach(u=>{let b=document.createElement('button');b.textContent=u;b.onclick=()=>{$('address').value=u;window.open(u,'_blank','noopener,noreferrer')};$('history').append(b)})}renderHistory();
+$('build').onclick=()=>{let u=normalizeURL($('baseurl').value);if(!u)return $('built').textContent='URL dasar tidak valid.';let k=$('param').value.trim();if(!k)return $('built').textContent='Nama parameter wajib diisi.';u.searchParams.set(k,$('value').value);$('built').textContent=u.href};
+$('encode').onclick=()=>{$('encout').textContent=encodeURIComponent($('encin').value)};
+$('decode').onclick=()=>{try{$('decout').textContent=decodeURIComponent($('decin').value.replace(/\+/g,' '))}catch{$('decout').textContent='Format encoded tidak valid.'}};
+$('copybuilt').onclick=()=>copy($('built').textContent);function copy(s){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>alert('Tersalin.')).catch(()=>alert('Gagal menyalin.'));else alert('Clipboard tidak tersedia di browser ini.')}
+let rows=[];function addRow(k='',v=''){let i=rows.length;rows.push({k,v});let wrap=document.createElement('div');wrap.className='row';let a=document.createElement('input'),b=document.createElement('input'),x=document.createElement('button');a.placeholder='Nama parameter';b.placeholder='Nilai';a.value=k;b.value=v;x.textContent='×';x.className='btn secondary small';x.type='button';a.oninput=()=>rows[i].k=a.value;b.oninput=()=>rows[i].v=b.value;x.onclick=()=>{wrap.remove();rows[i]=null};wrap.append(a,b,x);$('qrows').append(wrap)}
+$('addrow').onclick=()=>addRow();
+$('applyq').onclick=()=>{let u=normalizeURL($('qurl').value);if(!u)return $('qout').textContent='URL tidak valid.';rows.filter(Boolean).forEach(r=>{if(r.k)u.searchParams.set(r.k,r.v)});$('qout').textContent=u.href};
+$('copyq').onclick=()=>copy($('qout').textContent);
+$('inspect').onclick=()=>{let raw=$('inspecturl').value,u=normalizeURL(raw);if(!u)return $('inspectout').textContent='URL tidak valid.';let p=[['Protocol',u.protocol],['Host',u.host],['Hostname',u.hostname],['Port',u.port||'(default)'],['Path',u.pathname],['Query',u.search||'(none)'],['Hash',u.hash||'(none)'],['Parameter count',[...u.searchParams].length]];$('inspectout').textContent=p.map(([a,b])=>a+': '+b).join('\n')};
+let headers=[];$('addheader').onclick=()=>{let n=$('hname').value.trim(),v=$('hvalue').value.trim();if(!n||!v)return alert('Nama dan nilai header harus diisi.');if(/[\r\n]/.test(n+v))return alert('Karakter baris baru tidak diperbolehkan.');headers.push(n+': '+v);$('headersout').textContent=headers.join('\n');$('hname').value='';$('hvalue').value=''};
+</script>
+</body></html>

@@ -84,7 +84,7 @@ Developer tidak bertanggung jawab atas penyalahgunaan project ini.
 </p>
 
 <p align="center">
-  <a href="https://github.com/tamayana">
+  <a href="https://github.com/rhmdprtma">
     <img src="https://img.shields.io/badge/GitHub-TAMA--ID-181717?style=for-the-badge&logo=github" />
   </a>
 </p>
